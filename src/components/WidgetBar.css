@@ -1,0 +1,28 @@
+.widget-wrap {
+  position: relative;
+  width: 300px;
+  height: 72px;
+  user-select: none;
+}
+
+.widget-expand-btn {
+  position: absolute;
+  top: 2px;
+  right: 22px;
+  width: 16px;
+  height: 16px;
+  background: #22c55e;
+  border: 2px solid #15803d;
+  color: #052e16;
+  font-size: 7px;
+  font-family: 'Press Start 2P', monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+.widget-expand-btn:hover {
+  background: #4ade80;
+}

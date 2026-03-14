@@ -1,0 +1,298 @@
+.garden-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ===== SKY ===== */
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #5ba3d9 0%, #a8d8ea 55%, #c8e6c9 100%);
+}
+
+/* ===== SUN ===== */
+.sun-wrap {
+  position: absolute;
+  top: 18px;
+  right: 60px;
+}
+.sun {
+  width: 36px; height: 36px;
+  background: #fde68a;
+  border: 3px solid #f59e0b;
+  box-shadow: 0 0 0 3px #fde68a, 0 0 0 6px #fbbf24;
+  animation: sunPulse 3s steps(2) infinite;
+}
+.sun-ray {
+  position: absolute;
+  background: #fbbf24;
+}
+.r1 { width: 6px; height: 12px; top: -15px; left: 12px; }
+.r2 { width: 12px; height: 6px; top: 12px; right: -15px; }
+.r3 { width: 6px; height: 12px; bottom: -15px; left: 12px; }
+.r4 { width: 12px; height: 6px; top: 12px; left: -15px; }
+@keyframes sunPulse {
+  0% { box-shadow: 0 0 0 3px #fde68a, 0 0 0 6px #fbbf24; }
+  50% { box-shadow: 0 0 0 5px #fde68a, 0 0 0 9px #fbbf24; }
+}
+
+/* ===== CLOUDS ===== */
+.cloud {
+  position: absolute;
+  background: #e0f2fe;
+  border: 2px solid #bae6fd;
+}
+.c1 { width: 60px; height: 20px; top: 30px; left: -80px; animation: cloudDrift 18s linear infinite; }
+.c1::before { content:''; position:absolute; width:30px; height:16px; background:#e0f2fe; border:2px solid #bae6fd; top:-10px; left:10px; }
+.c2 { width: 48px; height: 16px; top: 55px; left: -50px; animation: cloudDrift 24s linear infinite 6s; }
+.c3 { width: 70px; height: 22px; top: 20px; left: -90px; animation: cloudDrift 20s linear infinite 12s; }
+.c3::before { content:''; position:absolute; width:36px; height:18px; background:#e0f2fe; border:2px solid #bae6fd; top:-12px; left:14px; }
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(760px); }
+}
+
+/* ===== STARS ===== */
+.star {
+  position: absolute;
+  font-size: 18px;
+  color: #fef08a;
+  animation: twinkle 0.6s steps(2) infinite;
+}
+.s1 { top: 25px; left: 80px; }
+.s2 { top: 15px; left: 180px; animation-delay: 0.3s; }
+.s3 { top: 40px; left: 300px; animation-delay: 0.1s; font-size:12px; }
+.s4 { top: 10px; right: 120px; animation-delay: 0.5s; }
+@keyframes twinkle {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.3; transform:scale(0.8); }
+}
+
+/* ===== HILLS ===== */
+.hill {
+  position: absolute;
+  border-radius: 50% 50% 0 0;
+}
+.hill-back { background: #4ade80; border-top: 3px solid #16a34a; }
+.h1 { width: 300px; height: 120px; bottom: 110px; left: -30px; background: #86efac; border-color: #4ade80; }
+.h2 { width: 260px; height: 100px; bottom: 110px; right: -20px; background: #86efac; border-color: #4ade80; }
+
+/* ===== TREES ===== */
+.tree { position: absolute; bottom: 115px; }
+.tree .trunk { background: #854d0e; border: 2px solid #431407; margin: 0 auto; }
+.tree .canopy { background: #16a34a; border: 3px solid #14532d; }
+.t1 { left: 30px; }
+.t1 .trunk { width: 12px; height: 20px; }
+.t1 .canopy { width: 44px; height: 44px; margin-left: -16px; margin-bottom: -3px; }
+.t2 { right: 45px; }
+.t2 .trunk { width: 14px; height: 24px; }
+.t2 .canopy { width: 52px; height: 52px; margin-left: -19px; margin-bottom: -3px; }
+.t3 { left: 90px; }
+.t3 .trunk { width: 8px; height: 14px; }
+.c-small { width: 30px !important; height: 30px !important; margin-left: -11px !important; }
+
+/* ===== GROUND ===== */
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+}
+.grass-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 16px;
+  background: #4ade80;
+  border-top: 3px solid #86efac;
+}
+.grass-body {
+  position: absolute;
+  top: 16px; bottom: 0; left: 0; right: 0;
+  background: #166534;
+}
+
+/* ===== SOIL PATCHES ===== */
+.soil-patch {
+  position: absolute;
+  background: #7a4f28;
+  border: 2px solid #4a2e10;
+  top: 20px;
+}
+.p1 { width: 80px; height: 18px; left: 130px; }
+.p2 { width: 60px; height: 18px; right: 100px; }
+
+/* ===== FLOWERS ===== */
+.flower { position: absolute; top: 10px; }
+.flower .stem { width: 4px; height: 18px; background: #16a34a; margin: 0 auto; border: 1px solid #14532d; }
+.flower .bloom {
+  width: 14px; height: 14px;
+  margin: 0 auto;
+  border: 2px solid rgba(0,0,0,0.3);
+  margin-top: -2px;
+  animation: sway 2.5s steps(3) infinite;
+}
+.b-pink { background: #f472b6; }
+.b-yellow { background: #fbbf24; }
+.b-red { background: #ef4444; }
+
+.f1 { left: 50px; animation-delay: 0s; }
+.f2 { left: 155px; animation-delay: 0.4s; }
+.f3 { left: 220px; animation-delay: 0.8s; }
+.f4 { right: 160px; animation-delay: 0.2s; }
+.f5 { right: 105px; animation-delay: 0.6s; }
+.f6 { right: 60px; animation-delay: 1s; }
+
+@keyframes sway {
+  0%,100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* ===== MUSHROOMS ===== */
+.shroom { position: absolute; top: 18px; }
+.shroom .stalk { width: 8px; height: 10px; background: #fef9c3; border: 1px solid #d9770620; margin: 0 auto; }
+.shroom .cap { width: 18px; height: 12px; margin-left: -5px; border-top-left-radius: 9px; border-top-right-radius: 9px; border: 2px solid rgba(0,0,0,0.2); }
+.cap-red { background: #ef4444; }
+.cap-white { background: #f0fdf4; }
+.s1 { left: 340px; }
+.s2 { left: 370px; }
+
+/* ===== POND ===== */
+.pond {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 28px;
+}
+.pond-water {
+  position: absolute;
+  inset: 0;
+  background: #3b82f6;
+  border: 2px solid #1d4ed8;
+  border-radius: 0 0 40px 40px / 0 0 14px 14px;
+  animation: pondShimmer 2s steps(2) infinite;
+}
+.pond-shine {
+  position: absolute;
+  top: 4px; left: 10px;
+  width: 20px; height: 4px;
+  background: #93c5fd;
+  border: 1px solid #60a5fa;
+  animation: pondShimmer 2s steps(2) infinite reverse;
+}
+.lily { position: absolute; width: 14px; height: 10px; background: #4ade80; border: 1px solid #16a34a; border-radius: 50% 50% 50% 0; top: 6px; }
+.l1 { left: 18px; }
+.l2 { right: 12px; transform: scaleX(-1); }
+
+@keyframes pondShimmer {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* ===== BIRD ===== */
+.bird {
+  position: absolute;
+  top: -30px;
+  left: -60px;
+}
+.bird.fly { animation: birdFly 8s linear infinite; }
+.bird-body { width: 10px; height: 6px; background: #1e293b; }
+.bird-wing {
+  position: absolute;
+  top: -3px; left: 1px;
+  width: 8px; height: 4px;
+  background: #334155;
+  border: 1px solid #1e293b;
+  transform-origin: bottom center;
+  animation: wingFlap 0.3s steps(2) infinite;
+}
+@keyframes birdFly {
+  from { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(200px) translateY(-20px); }
+  75% { transform: translateX(550px) translateY(-10px); }
+  to { transform: translateX(760px) translateY(0); }
+}
+@keyframes wingFlap {
+  0%,100% { transform: rotate(-30deg); }
+  50% { transform: rotate(20deg); }
+}
+
+/* ===== BUTTERFLIES ===== */
+.butterfly {
+  position: absolute;
+  width: 12px; height: 8px;
+}
+.butterfly::before, .butterfly::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 50% 0;
+  border: 2px solid #a855f7;
+  background: #e879f9;
+  animation: flutter 0.4s steps(2) infinite;
+}
+.butterfly::before { left: 0; transform-origin: right center; }
+.butterfly::after { right: 0; transform-origin: left center; transform: scaleX(-1); }
+.bt1 { top: -40px; left: 200px; animation: btFloat 5s ease-in-out infinite; }
+.bt2 { top: -55px; right: 200px; animation: btFloat 7s ease-in-out infinite 2s; }
+@keyframes flutter {
+  0%,100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(60deg); }
+}
+@keyframes btFloat {
+  0%,100% { transform: translate(0,0); }
+  25% { transform: translate(20px,-15px); }
+  75% { transform: translate(-15px,10px); }
+}
+
+/* ===== SPARKLES ===== */
+.sparkle {
+  position: absolute;
+  font-size: 22px;
+  animation: sparkleAnim 0.8s steps(3) infinite;
+}
+.sp1 { top: -50px; left: 80px; }
+.sp2 { top: -60px; left: 50%; animation-delay: 0.3s; }
+.sp3 { top: -45px; right: 80px; animation-delay: 0.6s; font-size: 16px; }
+@keyframes sparkleAnim {
+  0%,100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.3) rotate(20deg); opacity: 0.6; }
+}
+
+/* ===== FENCE ===== */
+.fence {
+  position: absolute;
+  bottom: 128px;
+  left: 0; right: 0;
+  height: 32px;
+}
+.fence-post {
+  position: absolute;
+  width: 8px;
+  height: 32px;
+  background: #fef3c7;
+  border: 2px solid #d97706;
+  bottom: 0;
+}
+.fence-post::after {
+  content: '';
+  position: absolute;
+  top: -5px; left: 0;
+  width: 0; height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid #fef3c7;
+}
+.fence-rail {
+  position: absolute;
+  left: 0; right: 0;
+  height: 5px;
+  background: #fef3c7;
+  border-top: 2px solid #d97706;
+  border-bottom: 2px solid #d97706;
+}
+.fence-rail.top { top: 5px; }
+.fence-rail.bot { top: 18px; }

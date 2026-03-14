@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  image-rendering: pixelated;
+}
+
+:root {
+  --sky-top: #5ba3d9;
+  --sky-bot: #a8d8ea;
+  --grass-dark: #2d6a1f;
+  --grass-mid: #3a8a28;
+  --grass-light: #5cb33a;
+  --soil: #7a4f28;
+  --soil-dark: #4a2e10;
+  --flower-pink: #f472b6;
+  --flower-yellow: #fbbf24;
+  --flower-red: #ef4444;
+  --leaf: #22c55e;
+  --trunk: #854d0e;
+  --sun: #fde68a;
+  --cloud: #e0f2fe;
+  --water: #3b82f6;
+  --window-blue: #1e3a5f;
+  --window-border: #2563eb;
+  --window-title: #1d4ed8;
+  --px-white: #f0fdf4;
+  --px-green-btn: #16a34a;
+  --px-green-btn-dark: #14532d;
+  --px-red-btn: #dc2626;
+  --px-muted: #86efac;
+  --px-text: #052e16;
+  --px-yellow: #fef08a;
+  --px-bg: #0f172a;
+}
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  background: var(--px-bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Pixel cursor */
+* { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpolygon points='0,0 0,14 4,10 6,14 8,13 6,9 10,9' fill='white' stroke='black' stroke-width='1'/%3E%3C/svg%3E") 0 0, auto; }
+
+button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M6 2 Q10 0 12 4 L16 12 Q18 16 14 18 L10 16 L8 18 L6 14 L4 12 Q0 8 2 4 Z' fill='white' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") 6 0, pointer; }
